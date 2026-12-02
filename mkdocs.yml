@@ -1,6 +1,7 @@
 site_name: World History - Modern
 site_description: An interactive intelligent textbook for World History - Modern from 1200CD to the present.
 site_author: Dan McCreary
+site_url: 'https://dmccreary.github.io/world-history/'
 
 extra:
   analytics:
@@ -8,8 +9,25 @@ extra:
     property: G-MQ9Y407LCZ
 
 docs_dir: docs
+
+# Repository
+repo_name: 'GitHub Repo'
+repo_url: 'https://github.com/dmccreary/world-history'
+edit_uri: 'blob/main/docs'
+
+# MkDocs-only guard: log a warning when someone previews this book with
+# `mkdocs serve`. Zensical never loads `hooks:` entries, and the hook stays
+# silent on `mkdocs build`, so `mkdocs build --strict` is unaffected. Remove
+# this once MkDocs is retired for this project.
+hooks:
+  - hooks/mkdocs_serve_warning.py
+
 theme:
   name: material
+  # `variant: classic` tells Zensical to render the Material-for-MkDocs look;
+  # mkdocs-material itself ignores this key (harmless under the old builder).
+  variant: classic
+  custom_dir: overrides
 
 nav:
   - Home: index.md
